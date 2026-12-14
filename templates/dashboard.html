@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <header>
+        <h1>Dashboard</h1>
+    </header>
+
+
+    <h2 class="section-title">Rating and Review Activity</h2>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+            <h3>Rating Distribution</h3>
+
+
+            <div class="filter-row">
+                <label for="ratingFilter">Minimum rating:</label>
+
+                <select id="ratingFilter">
+                    <option value="0">All ratings</option>
+                    <option value="2">2 stars and above</option>
+                    <option value="3">3 stars and above</option>
+                    <option value="4">4 stars and above</option>
+                </select>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="ratingChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Review Activity Over Time</h3>
+
+
+            <div class="filter-row">
+                <label for="startMonth">From:</label>
+                <input type="month" id="startMonth">
+
+                <label for="endMonth">To:</label>
+                <input type="month" id="endMonth">
+            </div>
+
+            <div class="chart-container">
+                <canvas id="activityChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <h2 class="section-title">User and Genre Trends</h2>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+            <h3>Reviews by Genre</h3>
+
+
+            <div class="filter-row">
+                <label for="genreLimit">Display:</label>
+
+                <select id="genreLimit">
+                    <option value="0">All genres</option>
+                    <option value="5">Top 5 genres</option>
+                    <option value="10">Top 10 genres</option>
+                </select>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="genreChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Most Active Users</h3>
+
+
+            <div class="filter-row">
+                <label for="userLimit">Show users:</label>
+
+                <select id="userLimit">
+                    <option value="5">Top 5</option>
+                    <option value="10" selected>Top 10</option>
+                    <option value="20">Top 20</option>
+                </select>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="userChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <h2 class="section-title">Explore Movies</h2>
+
+    <div class="table-card">
+
+        <h3>Search Movies</h3>
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="movieSearch"
+                placeholder="Search for a movie..."
+            >
+
+            <select id="genreFilter">
+                <option value="">All genres</option>
+                <option value="Action">Action</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Animation">Animation</option>
+                <option value="Children">Children</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Crime">Crime</option>
+                <option value="Documentary">Documentary</option>
+                <option value="Drama">Drama</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Horror">Horror</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Romance">Romance</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Thriller">Thriller</option>
+                <option value="War">War</option>
+                <option value="Western">Western</option>
+            </select>
+
+            <button onclick="searchMovies()">Search</button>
+
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Movie</th>
+                    <th>Genres</th>
+                    <th>Movie ID</th>
+                </tr>
+            </thead>
+
+            <tbody id="searchResults">
+                <tr>
+                    <td colspan="3">Search for a movie to get started.</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+
+
+    <h2 class="section-title">Top-Rated Movies</h2>
+
+    <div class="table-card">
+
+        <p>Movies with the highest average ratings and at least 10 reviews.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Movie</th>
+                    <th>Genres</th>
+                    <th>Average Rating</th>
+                    <th>Reviews</th>
+                </tr>
+            </thead>
+
+            <tbody id="topMovies">
+                <tr>
+                    <td colspan="4">Loading movies...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/movie_details.css') }}">
+
+    <script src="{{ url_for('static', filename='js/movie_details.js') }}" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <header class="page-header">
+        <div>
+            <h1>Movie Details</h1>
+
+        </div>
+
+        <a href="/pages/dashboard" class="back-button">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <!-- MOVIE INFORMATION -->
+    <section class="section">
+
+        <h2 class="section-title">Movie Information</h2>
+
+        <div class="info-card">
+            <div id="movieDetails">
+                <p>Loading movie details...</p>
+            </div>
+
+            <div id="externalLinks" class="external-links"></div>
+        </div>
+
+    </section>
+
+    <!-- USER REVIEWS -->
+    <section class="section">
+
+        <h2 class="section-title">User Reviews</h2>
+
+        <div class="reviews-card">
+
+            <div class="review-search">
+                <input
+                    type="text"
+                    id="userReviewSearch"
+                    placeholder="Search reviews by username or user ID..."
+                    oninput="filterMovieReviews()"
+                >
+            </div>
+
+            <div id="movieReviews">
+                <p>Loading reviews...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>

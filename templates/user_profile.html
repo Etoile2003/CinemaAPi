@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/user_profile.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='js/user_profile.js') }}" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+    <header class="page-header">
+        <div>
+            <h1>User Profile</h1>
+            <p>Explore user information, ratings and movie activity.</p>
+        </div>
+
+        <a href="/pages/dashboard" class="back-button">
+            Back to Dashboard
+        </a>
+    </header>
+
+
+    <!-- USER INFORMATION -->
+    <section class="section">
+
+        <h2 class="section-title">User Information</h2>
+
+        <div id="userInfo" class="info-card">
+            Loading user information...
+        </div>
+
+    </section>
+
+
+    <!-- GENRE CHART -->
+    <section class="section">
+
+        <h2 class="section-title">User Genre Preferences</h2>
+
+        <div class="chart-card">
+
+            <h3>Reviews by Genre</h3>
+
+            <div class="genre-chart-container">
+                <canvas id="genreChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- USER REVIEWS -->
+    <section class="section">
+
+        <h2 class="section-title">Movies Reviewed</h2>
+
+        <div class="reviews-card">
+
+            <div class="review-search">
+                <input
+                    type="text"
+                    id="movieReviewSearch"
+                    placeholder="Search reviews by movie title..."
+                    oninput="filterUserReviews()"
+                >
+            </div>
+
+            <div id="userReviews" class="reviews-grid">
+                Loading reviews...
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

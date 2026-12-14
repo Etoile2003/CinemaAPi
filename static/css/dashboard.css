@@ -1,0 +1,167 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #f5f7fa;
+    color: #273142;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard {
+    max-width: 1250px;
+    margin: auto;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+header p {
+    color: #7b8493;
+    margin: 0;
+}
+
+.section-title {
+    font-size: 20px;
+    margin: 35px 0 15px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e8ecf1;
+    min-width: 0;
+}
+
+.chart-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.chart-card p {
+    color: #8992a0;
+    font-size: 13px;
+    margin: 0 0 15px;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+input, select, button {
+    padding: 10px 12px;
+    border: 1px solid #dce1e8;
+    border-radius: 6px;
+    background: white;
+    color: #273142;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #6687c5;
+}
+
+button {
+    background: #6687c5;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5273b0;
+}
+
+.table-card {
+    background: white;
+    border: 1px solid #e8ecf1;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #edf0f4;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    color: #687386;
+    font-weight: 600;
+    background: #fafbfc;
+}
+
+tbody tr:hover {
+    background: #f8faff;
+}
+
+a {
+    color: #5278bb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.search-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 200px;
+}
+
+@media (max-width: 750px) {
+    body {
+        padding: 18px;
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
